@@ -1,25 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
 
-function App() {
+import { Routes } from "react-router-dom";
+import { Route } from "react-router-dom"
+import Home from "./Pages/Home";
+import Frontend from "./Pages/Frontend";
+import Courses from "./Pages/Courses";
+import Backend from "./Pages/Backend";
+import Navbar from "./Component/Navbar";
+
+import { ThemeProvider } from "./Pages/ThemeContext";
+
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <ThemeProvider>
+      <Navbar/>
+          <Routes>
+            <Route path="/" element={<Home/>} />
+            <Route path="/Frontend"element={<Frontend/>}></Route>
+            <Route path="/Courses" element={<Courses/>}></Route>
+            <Route path="/Backend" element={<Backend/>}></Route> 
+           
+          </Routes>
+          </ThemeProvider>
+      
     </div>
   );
-}
-
+};
 export default App;
+
